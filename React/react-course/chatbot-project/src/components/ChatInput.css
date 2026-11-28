@@ -1,0 +1,28 @@
+/* .chat-input-container {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.chat-input {
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid black;
+  font-size: 15px;
+  flex-grow: 1;
+}
+
+.send-button {
+  font-size: 15px;
+  color: white;
+  cursor: pointer;
+  background-color: #fb6f92;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  margin-left: 8px;
+}
+
+.loading-spinner {
+  height: 40px;
+  margin: -15px;
+} */
