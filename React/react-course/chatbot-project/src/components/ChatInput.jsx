@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { useState } from "react";
 import { Chatbot } from "supersimpledev";
 import "./ChatInput.css";
@@ -25,6 +26,7 @@ export default function ChatInput({ chatMessages, setChatMessages }) {
         message: inputText,
         sender: "user",
         id: crypto.randomUUID(),
+        time: dayjs().valueOf(),
       },
       {
         message: (
@@ -50,6 +52,7 @@ export default function ChatInput({ chatMessages, setChatMessages }) {
         message: response,
         sender: "bot",
         id: crypto.randomUUID(),
+        time: dayjs().valueOf(),
       },
     ]);
 

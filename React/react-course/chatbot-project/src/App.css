@@ -15,7 +15,7 @@ body {
 
 .app-container {
   max-width: 600px;
-  margin: auto 8px;
+  margin: 0 auto;
 
   height: 100vh;
   display: flex;
@@ -78,6 +78,12 @@ body {
   margin: 0px 10px 24px 10px;
   background-color: #ffc2d1;
   max-width: 300px;
+}
+
+.chat-message-time {
+  font-size: 14px;
+  color: rgb(100 100 100 / 1);
+  margin-top: 5px;
 }
 
 .loading-spinner {

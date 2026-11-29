@@ -7,9 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "mktest": "mkdir test",
+    "rmtest": "rmdir test"
   },
   "dependencies": {
+    "dayjs": "^1.11.23",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "supersimpledev": "^8.6.4"
