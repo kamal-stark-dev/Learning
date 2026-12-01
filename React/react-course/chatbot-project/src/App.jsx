@@ -8,16 +8,9 @@ import ChatMessages from "./components/ChatMessages";
 import "./App.css";
 
 function App() {
-  const [chatMessages, setChatMessages] = useState([
-    // { message: "hello chatbot", sender: "user", id: "id1" },
-    // {
-    //   message: "Hi, how can I help you today?",
-    //   sender: "bot",
-    //   id: "id2",
-    // },
-    // { message: "can you get me todays date?", sender: "user", id: "id3" },
-    // { message: "Sure, today is November 26", sender: "bot", id: "id4" },
-  ]);
+  const [chatMessages, setChatMessages] = useState(
+    JSON.parse(localStorage.getItem("messages")) || [],
+  );
 
   useEffect(() => {
     Chatbot.addResponses({
@@ -29,6 +22,10 @@ function App() {
         "Kamalveer Singh is the richest man in his 30s, he's also known as Kamal Stark.",
     });
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem("messages", JSON.stringify(chatMessages));
+  }, [chatMessages]);
 
   return (
     <div className="app-container">

@@ -49,15 +49,24 @@ body {
   flex-grow: 1;
 }
 
-.send-button {
+.send-button,
+.clear-button {
   font-size: 15px;
-  color: white;
   cursor: pointer;
-  background-color: #fb6f92;
   padding: 12px 20px;
   border-radius: 8px;
   border: none;
   margin-left: 8px;
+}
+
+.send-button {
+  color: white;
+  background-color: #fb6f92;
+}
+
+.clear-button {
+  color: white;
+  background-color: rgb(255, 108, 108);
 }
 
 .chat-message-user {
