@@ -185,6 +185,10 @@
         border-color: #ff4545;
       }
 
+      .empty-card-message {
+        color: #aaa;
+      }
+
       /* Entrance animation */
       @keyframes fadeIn {
         from {
@@ -306,7 +310,11 @@
       />
     </map>
 
-    <div id="avenger-info" class="avenger-info"></div>
+    <div id="avenger-info" class="avenger-info">
+      <span class="empty-card-message"
+        >Your selected Avenger's details will show up here.</span
+      >
+    </div>
 
     <script>
       const avengerInfoDiv = document.getElementById("avenger-info");
@@ -333,7 +341,7 @@
             "Combat",
           ],
           personality: "Intelligent, confident, sarcastic, and courageous",
-          occupation: "Inventor, Engineer, Billionaire",
+          occupation: "Genius, Billionaire, Playboy, Philanthropist",
           funFact:
             "Tony Stark built his first Iron Man suit inside a cave using limited resources.",
           catchphrase: "I am Iron Man.",

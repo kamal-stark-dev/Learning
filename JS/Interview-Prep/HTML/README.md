@@ -80,3 +80,71 @@ An image map is a single image with multiple clickable regions (called "hotspots
   />
 </map>
 ```
+
+## iframe tag
+
+An iframe tag is used to display a web page within a web page.
+
+Usage:
+
+```html
+<iframe src="www.example.com"></iframe>
+```
+
+## Difference between absolute and relative URL
+
+An **absolute URL** includes the full web address, from http protocol to the domain-name whereas a **relative URL** specifies the location relative to the current web page.
+
+Example:
+
+```
+<a href="https://www.domain.com/path/to/file">
+  Absolute URL
+</a>
+<a href="./path/to/file">
+  Relative URL
+</a>
+```
+
+## Difference between link and anchor tag
+
+The anchor tag (\<a>) is used to create a hyperlink to another webpage or to a certain part of webpage.
+
+The link tag (\<link>) defines relationships between the current HTML document and external resources such as stylesheets, icons, or manifests. (Placed inside \<head> tag)
+
+Example:
+
+```html
+<head>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a href="https://www.example.com"></a>
+</body>
+```
+
+## Difference between figure and image tag
+
+The \<img> tag directly embeds a single image into the HTML document.
+
+Supported content: **Images only (e.g., .jpg, .png, .webp, .svg)**
+
+The \<figure> tag semantically groups standalone visual or illustrative content as single unit. Supports an official **caption** via the <figcaption> child tag.
+
+Supported content: **Images, multiple images, videos, audio, charts, tables, or code blocks.**
+
+Example:
+
+```html
+<img src="company-logo.png" alt="Acme Corp Logo" width="150" height="50" />
+
+<figure>
+  <img src="q4-revenue.png" alt="Bar chart showing Q4 revenue growth" />
+  <figcaption>Figure 1: Q4 revenue increased by 35% compared to Q3.</figcaption>
+</figure>
+```
+
+## Handling events in HTML
+
+To handle events in HTML we use JS. We either use events such as `onClick()`, `onChange()`, `onDblClick()` etc. or we can add **event listeners** to the elements.
