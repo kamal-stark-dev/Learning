@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Redirect to Section</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      section {
+        height: 100vh;
+      }
+
+      #main {
+        background: lightblue;
+      }
+
+      #contact {
+        background: lightpink;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="main">
+      <button onclick="location.href = '#contact'">Go to contact</button>
+    </section>
+
+    <section id="contact">
+      <button onclick="location.href = '#main'">Go to main</button>
+    </section>
+  </body>
+</html>

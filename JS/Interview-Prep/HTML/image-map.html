@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Map (Avengers)</title>
+
+    <!-- image-map-resizer library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/image-map-resizer/1.0.10/js/imageMapResizer.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        padding: 3rem 1.5rem;
+        background: radial-gradient(
+          circle at top,
+          #292929 0%,
+          #111 45%,
+          #080808 100%
+        );
+        color: #fff;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      /* Main heading */
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        letter-spacing: 4px;
+        text-align: center;
+        text-transform: uppercase;
+
+        background: linear-gradient(90deg, #ff3333, #ffb347);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+
+        text-shadow: 0 0 30px rgba(255, 50, 50, 0.15);
+      }
+
+      /* Instruction */
+      .instruction {
+        font-size: 1rem;
+        color: #aaa;
+        letter-spacing: 1px;
+        text-align: center;
+      }
+
+      /* Avengers banner */
+      .banner-image {
+        display: block;
+        width: 100%;
+        max-width: 750px;
+        height: auto;
+
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+
+        box-shadow:
+          0 15px 40px rgba(0, 0, 0, 0.6),
+          0 0 25px rgba(255, 40, 40, 0.12);
+
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .banner-image:hover {
+        transform: scale(1.015);
+        box-shadow: 0 20px 50px rgba(255, 40, 40, 0.2);
+      }
+
+      /* Character information container */
+      .avenger-info {
+        width: 100%;
+        max-width: 750px;
+        margin-top: 1rem;
+        padding: 2rem;
+
+        background: linear-gradient(
+          145deg,
+          rgba(42, 42, 42, 0.95),
+          rgba(20, 20, 20, 0.98)
+        );
+
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+
+        animation: fadeIn 0.4s ease;
+      }
+
+      /* Character name */
+      .avenger-info h2 {
+        font-size: 2rem;
+        color: #ff4545;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      /* Section headings */
+      .avenger-info h3 {
+        color: #ffbd59;
+        font-size: 1.1rem;
+        margin: 1.5rem 0 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* Paragraphs */
+      .avenger-info p {
+        color: #d0d0d0;
+        line-height: 1.8;
+        margin: 0.6rem 0;
+      }
+
+      .avenger-info strong {
+        color: #fff;
+      }
+
+      /* Lists */
+      .avenger-info ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 0.8rem 0;
+      }
+
+      .avenger-info li {
+        background: rgba(255, 65, 65, 0.1);
+        border: 1px solid rgba(255, 65, 65, 0.25);
+        color: #eee;
+
+        padding: 0.55rem 0.9rem;
+        border-radius: 30px;
+        font-size: 0.9rem;
+
+        transition: all 0.25s ease;
+      }
+
+      .avenger-info li:hover {
+        background: rgba(255, 65, 65, 0.25);
+        border-color: #ff4545;
+        transform: translateY(-3px);
+      }
+
+      /* Character images */
+      .character-images {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+
+      .character-images img {
+        width: calc(50% - 0.5rem);
+        max-width: 300px;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .character-images img:hover {
+        transform: scale(1.03);
+        border-color: #ff4545;
+      }
+
+      /* Entrance animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 600px) {
+        body {
+          padding: 2rem 1rem;
+        }
+
+        .avenger-info {
+          padding: 1.3rem;
+        }
+
+        .avenger-info h2 {
+          font-size: 1.6rem;
+        }
+
+        .character-images img {
+          width: 100%;
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>- The Original Avengers -</h1>
+    <p class="instruction">Click on an Avenger to know more about them.</p>
+
+    <img
+      class="banner-image"
+      src="https://i.pinimg.com/originals/50/d2/31/50d2313a4dfc6b143e5d3aa0fda01285.jpg"
+      alt="original 6 Avengers image"
+      usemap="#avengers-map"
+    />
+
+    <map name="avengers-map">
+      <!-- First row -->
+      <area
+        alt="captain-america"
+        title="captain-america"
+        href="#avenger-info"
+        coords="0,0,249,333"
+        shape="rect"
+        onclick="
+          handleAvengerClick('captain-america');
+          return false;
+        "
+      />
+
+      <area
+        alt="black-widow"
+        title="black-widow"
+        href="#avenger-info"
+        coords="250,0,499,333"
+        shape="rect"
+        onclick="
+          handleAvengerClick('black-widow');
+          return false;
+        "
+      />
+
+      <area
+        alt="thor"
+        title="thor"
+        href="#avenger-info"
+        coords="500,0,749,333"
+        shape="rect"
+        onclick="
+          handleAvengerClick('thor');
+          return false;
+        "
+      />
+
+      <!-- Second row -->
+      <area
+        alt="iron-man"
+        title="iron-man"
+        href="#avenger-info"
+        coords="0,334,249,667"
+        shape="rect"
+        onclick="
+          handleAvengerClick('iron-man');
+          return false;
+        "
+      />
+
+      <area
+        alt="hawkeye"
+        title="hawkeye"
+        href="#avenger-info"
+        coords="250,334,499,667"
+        shape="rect"
+        onclick="
+          handleAvengerClick('hawkeye');
+          return false;
+        "
+      />
+
+      <area
+        alt="hulk"
+        title="hulk"
+        href="#avenger-info"
+        coords="500,334,749,667"
+        shape="rect"
+        onclick="
+          handleAvengerClick('hulk');
+          return false;
+        "
+      />
+    </map>
+
+    <div id="avenger-info" class="avenger-info"></div>
+
+    <script>
+      const avengerInfoDiv = document.getElementById("avenger-info");
+
+      const avengersData = {
+        "iron-man": {
+          realName: "Tony Stark",
+          heroName: "Iron Man",
+          imgUrls: [
+            "https://i.pinimg.com/1200x/28/9f/8d/289f8d00ffa67ca74c4fbcbaa07f3f40.jpg",
+            "https://i.pinimg.com/1200x/57/21/4d/57214deb0283c30eb99f448cf08df36b.jpg",
+          ],
+          powers: [
+            "Genius-level intellect",
+            "Advanced engineering",
+            "Powered exoskeleton",
+            "Flight",
+            "Energy projection",
+          ],
+          weapon: "Iron Man Armor (Mark Series)",
+          abilities: [
+            "Technological innovation",
+            "Strategic thinking",
+            "Combat",
+          ],
+          personality: "Intelligent, confident, sarcastic, and courageous",
+          occupation: "Inventor, Engineer, Billionaire",
+          funFact:
+            "Tony Stark built his first Iron Man suit inside a cave using limited resources.",
+          catchphrase: "I am Iron Man.",
+        },
+
+        "captain-america": {
+          realName: "Steve Rogers",
+          heroName: "Captain America",
+          imgUrls: [
+            "https://i.pinimg.com/1200x/1d/cd/c7/1dcdc7c99281e268c838d37fe12bce4c.jpg",
+            "https://i.pinimg.com/736x/e6/40/53/e64053006707e21d3bbbcbab741c308a.jpg",
+          ],
+          powers: [
+            "Superhuman strength",
+            "Enhanced speed",
+            "Enhanced agility",
+            "Accelerated healing",
+            "Peak human endurance",
+          ],
+          weapon: "Vibranium Shield",
+          abilities: ["Master tactician", "Hand-to-hand combat", "Leadership"],
+          personality: "Brave, disciplined, selfless, and honorable",
+          occupation: "Soldier, Superhero",
+          funFact:
+            "Steve Rogers was originally rejected by the military because of his weak physical condition.",
+          catchphrase: "I can do this all day.",
+        },
+
+        thor: {
+          realName: "Thor Odinson",
+          heroName: "Thor",
+          imgUrls: [
+            "https://i.pinimg.com/736x/84/4a/24/844a249960ea5794f49134c826720f01.jpg",
+            "https://i.pinimg.com/736x/e1/e5/d9/e1e5d9991437b279ff32a1e3a9afe60b.jpg",
+          ],
+          powers: [
+            "Godlike strength",
+            "Lightning manipulation",
+            "Weather control",
+            "Superhuman durability",
+            "Longevity",
+          ],
+          weapon: "Mjolnir / Stormbreaker",
+          abilities: ["Master combatant", "Flight", "Energy manipulation"],
+          personality: "Noble, courageous, humorous, and occasionally arrogant",
+          occupation: "Asgardian Prince, Warrior",
+          funFact:
+            "Only those deemed worthy can lift Thor's enchanted hammer, Mjolnir.",
+          catchphrase: "Bring me Thanos!",
+        },
+
+        hulk: {
+          realName: "Bruce Banner",
+          heroName: "Hulk",
+          imgUrls: [
+            "https://i.pinimg.com/736x/69/48/df/6948df940caad42093f537f8cc0ad13e.jpg",
+            "https://i.pinimg.com/736x/74/c1/bb/74c1bbad6f586e6bca87dc7537828a69.jpg",
+          ],
+          powers: [
+            "Superhuman strength",
+            "Regenerative healing",
+            "Superhuman durability",
+            "Enhanced jumping",
+            "Strength increases with anger",
+          ],
+          weapon: "His own incredible strength",
+          abilities: [
+            "Extreme physical combat",
+            "Regeneration",
+            "Radiation resistance",
+          ],
+          personality:
+            "Intelligent as Bruce Banner, aggressive and unpredictable as Hulk",
+          occupation: "Scientist, Physicist, Superhero",
+          funFact:
+            "The angrier Hulk gets, the stronger he becomes. His strength has virtually no known upper limit.",
+          catchphrase: "HULK SMASH!",
+        },
+
+        "black-widow": {
+          realName: "Natasha Romanoff",
+          heroName: "Black Widow",
+          imgUrls: [
+            "https://i.pinimg.com/1200x/f1/7d/99/f17d99865aefe9c89ee26bb99ede838f.jpg",
+            "https://i.pinimg.com/736x/30/fe/08/30fe086b4374c2f07135ca6e18aa6b3e.jpg",
+          ],
+          powers: [
+            "Peak human physical conditioning",
+            "Exceptional agility",
+            "Advanced combat skills",
+            "Stealth and infiltration",
+            "Expert marksmanship",
+          ],
+          weapon: "Widow's Bite, Batons, Firearms",
+          abilities: ["Espionage", "Martial arts", "Disguise", "Interrogation"],
+          personality: "Intelligent, mysterious, resourceful, and determined",
+          occupation: "Spy, Assassin, Superhero",
+          funFact:
+            "Natasha was trained in the mysterious Red Room, a secret Soviet training program for spies.",
+          catchphrase: "I've got red in my ledger. I'd like to wipe it out.",
+        },
+
+        hawkeye: {
+          realName: "Clint Barton",
+          heroName: "Hawkeye",
+          imgUrls: [
+            "https://i.pinimg.com/736x/ea/c1/83/eac183fd2871e22c30bb2946c7e2a66a.jpg",
+            "https://i.pinimg.com/736x/2b/d3/c4/2bd3c4b70a0e7a0c85eb454f9f3182b4.jpg",
+          ],
+          powers: [
+            "Exceptional accuracy",
+            "Peak human agility",
+            "Enhanced reflexes",
+            "Expert archery",
+            "Advanced combat skills",
+          ],
+          weapon: "Specialized Bow and Trick Arrows",
+          abilities: [
+            "Master archer",
+            "Expert marksman",
+            "Acrobatics",
+            "Tactical planning",
+          ],
+          personality: "Sarcastic, loyal, courageous, and family-oriented",
+          occupation: "Archer, Agent, Superhero",
+          funFact:
+            "Hawkeye can hit incredibly difficult targets with almost perfect accuracy, even without superpowers.",
+          catchphrase: "You see that? I never miss.",
+        },
+      };
+
+      function getAvengerInfoHTML(avenger) {
+        const character = avengersData[avenger];
+
+        return `
+    <h2>${character.heroName}</h2>
+
+    <p><strong>Real Name:</strong> ${character.realName}</p>
+
+    <div class="character-images">
+      ${character.imgUrls
+        .map((imgUrl) => `<img src="${imgUrl}" alt="${character.heroName}" />`)
+        .join("")}
+    </div>
+
+    <h3>Powers</h3>
+    <ul>
+      ${character.powers.map((power) => `<li>${power}</li>`).join("")}
+    </ul>
+
+    <p><strong>Weapon:</strong> ${character.weapon}</p>
+
+    <h3>Abilities</h3>
+    <ul>
+      ${character.abilities.map((ability) => `<li>${ability}</li>`).join("")}
+    </ul>
+
+    <p><strong>Personality:</strong> ${character.personality}</p>
+
+    <p><strong>Occupation:</strong> ${character.occupation}</p>
+
+    <p><strong>Fun Fact:</strong> ${character.funFact}</p>
+
+    <p><strong>Catchphrase:</strong> ${character.catchphrase}</p>
+  `;
+      }
+
+      function handleAvengerClick(avenger) {
+        console.log(avengersData[avenger]);
+        if (avengersData[avenger] === undefined) {
+          alert("Not an original avenger.");
+          return;
+        }
+
+        avengerInfoDiv.innerHTML = getAvengerInfoHTML(avenger);
+      }
+
+      imageMapResize();
+    </script>
+  </body>
+</html>
