@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flexbox</title>
+
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .container {
+        counter-reset: box;
+        border: 2px solid black;
+        height: 50vh;
+
+        display: flex;
+        /* flex-direction: column-reverse; */
+        /* justify-content: space-evenly; */
+        align-items: start;
+        /* flex-wrap: wrap; */
+        /* gap: 0.5rem; */
+        /* align-content: flex-start; */
+      }
+
+      .box {
+        width: 100px;
+        aspect-ratio: 1 / 1;
+        font-size: 1.6rem;
+        color: white;
+        text-transform: capitalize;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .box::after {
+        counter-increment: box;
+        content: "-" counter(box);
+      }
+
+      .box:nth-of-type(odd) {
+        background-color: #7b8cde;
+      }
+
+      .box:nth-of-type(even) {
+        background-color: #ff74d4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="box">box</div>
+      <div class="box">box</div>
+      <div class="box">box</div>
+      <div class="box">box</div>
+      <div class="box">box</div>
+      <div class="box">box</div>
+      <div class="box">box</div>
+      <div class="box">box</div>
+      <div class="box">box</div>
+    </div>
+  </body>
+</html>
