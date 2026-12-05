@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main>
+      <div class="main-container">
+        <!-- Left Sidebar: Summary & Form -->
+        <section class="transaction-info-container">
+          <h1 class="heading">Expense Tracker</h1>
+
+          <div class="balance-card">
+            <span class="stat-label">Total Balance</span>
+            <span id="total-balance" class="total-balance">$0.00</span>
+          </div>
+
+          <div class="income-expense-container">
+            <div class="stat-box">
+              <span class="stat-label">Total Income</span>
+              <span id="total-income" class="total-income">$0.00</span>
+            </div>
+            <div class="stat-box right">
+              <span class="stat-label">Total Expense</span>
+              <span id="total-expense" class="total-expense">$0.00</span>
+            </div>
+          </div>
+
+          <div class="add-transaction-container">
+            <h2 class="sub-heading">Add New Transaction</h2>
+
+            <form id="transaction-form">
+              <div class="form-group">
+                <label for="transaction-type">Type</label>
+                <select name="transaction-type" required id="transaction-type">
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="transaction-amount">Amount</label>
+                <input
+                  name="amount"
+                  required
+                  id="transaction-amount"
+                  type="number"
+                  step="1"
+                  min="0"
+                  placeholder="5.00"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="transaction-date">Date</label>
+                <input type="date" required id="transaction-date" />
+              </div>
+
+              <div class="form-group">
+                <label for="transaction-title">Title</label>
+                <input
+                  type="text"
+                  required
+                  id="transaction-title"
+                  placeholder="Groceries, Salary..."
+                />
+              </div>
+
+              <button type="submit" class="submit-btn">Add Transaction</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Right Panel: Transaction History -->
+        <section
+          id="transaction-history-container"
+          class="transaction-history-container"
+        >
+          <h2 class="transaction-heading">Transaction History</h2>
+        </section>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
