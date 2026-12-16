@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -22,6 +24,18 @@
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
     "typescript": "~7.0.2",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "react-docgen": "^8.0.2",
+    "storybook": "^11.0.6",
+    "@storybook/react-vite": "^11.0.6",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-vitest": "^11.0.6",
+    "@storybook/addon-a11y": "^11.0.6",
+    "@storybook/addon-docs": "^11.0.6",
+    "@storybook/addon-onboarding": "^11.0.6",
+    "vitest": "latest",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "playwright": "latest"
   }
 }
