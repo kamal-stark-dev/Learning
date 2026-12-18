@@ -1,8 +1,15 @@
 import "./App.css";
-import StateExample from "./hooks/use-effect";
+import ContextExample from "./hooks/use-context";
+import { CustomContextProvider } from "./hooks/use-context/context/CustomContext";
 
 function App() {
-  return <StateExample />;
+  return (
+    <>
+      <CustomContextProvider>
+        <ContextExample />
+      </CustomContextProvider>
+    </>
+  );
 }
 
 export default App;

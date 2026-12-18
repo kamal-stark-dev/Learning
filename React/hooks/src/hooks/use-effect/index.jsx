@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 // callback -> side effect logic
 // dependencies -> array of variables telling when to run the logic (optional)
 
-const StateExample = () => {
+const EffectExample = () => {
   const [count, setCount] = useState(0);
 
   // without passing any dependencies (will run on every change in component)
@@ -62,4 +62,4 @@ const StateExample = () => {
   );
 };
 
-export default StateExample;
+export default EffectExample;
