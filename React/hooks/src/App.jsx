@@ -1,5 +1,5 @@
 import "./App.css";
-import StateExample from "./hooks/use-state";
+import StateExample from "./hooks/use-effect";
 
 function App() {
   return <StateExample />;
