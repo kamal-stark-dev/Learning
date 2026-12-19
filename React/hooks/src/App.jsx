@@ -1,10 +1,10 @@
 import "./App.css";
-import RefExample from "./hooks/use-ref";
+import ReducerExample from "./hooks/use-reducer";
 
 function App() {
   return (
     <>
-      <RefExample />
+      <ReducerExample />
     </>
   );
 }
