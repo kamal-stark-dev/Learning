@@ -1,10 +1,10 @@
 import "./App.css";
-import ContextExample from "./hooks/use-context";
+import RefExample from "./hooks/use-ref";
 
 function App() {
   return (
     <>
-      <ContextExample />
+      <RefExample />
     </>
   );
 }
