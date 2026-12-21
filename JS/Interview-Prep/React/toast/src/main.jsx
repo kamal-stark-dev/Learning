@@ -1,13 +1,22 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.jsx";
-import { ToastProvider } from "./hooks/useToasts.jsx";
+import React from "react";
+import ReactDOM from "react-dom/client";
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <ToastProvider>
+import App from "./App";
+import ToastRoot from "./components/Toast/ToastRoot";
+
+import "./index.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <ToastRoot
+      position="bottom-right"
+      maxToasts={5}
+      defaultDuration={5000}
+      newestOnTop={true}
+      pauseOnHover={true}
+      pauseOnFocus={true}
+    >
       <App />
-    </ToastProvider>
-  </StrictMode>,
+    </ToastRoot>
+  </React.StrictMode>,
 );
