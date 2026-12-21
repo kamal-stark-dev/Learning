@@ -1,9 +1,9 @@
 import "./App.css";
 import Toast from "./components/Toast";
-import { useToasts } from "./hooks/useToasts";
+import { useToastActions } from "./hooks/useToasts";
 
 function App() {
-  const { handleAdd } = useToasts();
+  const { handleAdd } = useToastActions();
 
   return (
     <div className="App">
@@ -11,7 +11,7 @@ function App() {
         <Toast />
 
         <div className="btn-container">
-          <button onClick={() => handleAdd("Success!!", "success")}>
+          <button onClick={() => handleAdd("Success!!", "success", 3000)}>
             Success Toast
           </button>
           <button onClick={() => handleAdd("Info!!", "info")}>
@@ -20,7 +20,7 @@ function App() {
           <button onClick={() => handleAdd("Warning!!", "warning")}>
             Warning Toast
           </button>
-          <button onClick={() => handleAdd("Error!!", "error")}>
+          <button onClick={() => handleAdd("Error!!", "error", 7000)}>
             Error Toast
           </button>
         </div>
